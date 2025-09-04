@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Bu Sana😏</title>
+        <link rel="stylesheet" href="style.css">
+        <style>
+                body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      background: #111;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+      font-family: sans-serif;
+    }
+    h1 { z-index: 10; }
+
+    .heart {
+      position: absolute;
+      color: #ff4d6d;
+      font-size: 18px;
+      animation: floatUp 3s linear forwards;
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-120vh) scale(0.5);
+        opacity: 0;
+      }
+    }
+        </style>
+    </head>
+    <body>
+        <div class="text">
+            <h1>Al bakim Bu Sana😉</h1>
+            
+            <div class="foto">
+                <img src="kalp.jpg" alt="">
+            </div>
+
+
+            <script>
+                 function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.textContent = "❤";
+
+      // rastgele pozisyon
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = (12 + Math.random() * 24) + "px";
+      heart.style.animationDuration = (2 + Math.random() * 3) + "s";
+
+      document.body.appendChild(heart);
+
+      // animasyon bitince sil
+      setTimeout(() => heart.remove(), 4000);
+    }
+
+    // sürekli kalp üret
+    setInterval(createHeart, 300);
+            </script>
+    </body>
+</html>
